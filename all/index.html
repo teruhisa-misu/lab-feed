@@ -175,7 +175,52 @@
       border:1px solid var(--line)}
   body.show-cursor .hint{opacity:.8}
 
+  /* ---- お知らせ: 新入社員 ---- */
+  .nh{display:flex;gap:clamp(28px,4vw,80px);align-items:center;flex:1;min-height:0}
+  .nh .photo{flex:none;width:clamp(180px,24vw,420px);aspect-ratio:1;border-radius:50%;overflow:hidden;
+      border:3px solid var(--accent);box-shadow:0 0 40px var(--accent-soft),0 16px 40px rgba(0,0,0,.45);
+      background:var(--bg2)}
+  .nh .photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .nh .txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:clamp(12px,1.5vw,24px)}
+  .nh .welcome{font-family:var(--mono);color:var(--accent);letter-spacing:.18em;text-transform:uppercase;
+      font-size:clamp(13px,1.15vw,18px)}
+  .nh h1.title{max-width:none;font-size:clamp(30px,4vw,64px)}
+  .nh .start{font-family:var(--mono);color:var(--muted);font-size:clamp(13px,1.2vw,19px);letter-spacing:.06em}
+  .nh .start b{color:var(--ink);font-weight:500}
+  .nh .sec{border-left:2px solid var(--accent-soft);padding-left:18px;display:flex;flex-direction:column;gap:6px}
+  .nh .lab{font-family:var(--mono);font-size:clamp(11px,.9vw,14px);letter-spacing:.12em;
+      text-transform:uppercase;color:var(--accent)}
+  .nh ul{margin:0;padding:0;list-style:none;font-family:var(--jp);color:#d6deea;
+      font-size:clamp(14px,1.3vw,21px);line-height:1.5}
+  .nh .sum{font-family:var(--jp);color:#d6deea;line-height:1.55;font-size:clamp(15px,1.4vw,22px);max-width:60ch}
+
+  /* ---- お知らせ: 締め切り ---- */
+  .dl{display:flex;flex-direction:column;gap:clamp(6px,.8vw,12px);margin-top:clamp(8px,1vw,16px);
+      flex:1;min-height:0;justify-content:flex-start}
+  .dl .row{display:grid;grid-template-columns:clamp(70px,7vw,120px) minmax(0,1.5fr) minmax(0,1.1fr) minmax(0,1.3fr);
+      gap:clamp(12px,1.6vw,30px);align-items:center;padding:clamp(6px,.7vw,12px) 0;
+      border-bottom:1px solid var(--line)}
+  .dl .row:last-child{border-bottom:0}
+  .dl .left{font-family:var(--disp);color:var(--accent);font-size:clamp(24px,2.6vw,44px);line-height:1;text-align:right}
+  .dl .left small{display:block;font-family:var(--mono);font-size:.32em;letter-spacing:.14em;color:var(--faint);margin-top:4px}
+  .dl .row.soon .left{color:#FF7A66}
+  .dl .name{font-family:var(--disp);font-weight:600;color:var(--ink);font-size:clamp(16px,1.6vw,26px);line-height:1.15}
+  .dl .name .fld{display:inline-block;margin-left:10px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);
+      font-family:var(--mono);font-weight:400;font-size:.5em;letter-spacing:.12em;color:var(--muted);
+      text-transform:uppercase;vertical-align:middle}
+  .dl .note{font-family:var(--mono);color:var(--faint);font-size:clamp(10px,.8vw,13px);letter-spacing:.08em}
+  .dl .due{font-family:var(--mono);color:var(--ink);font-size:clamp(13px,1.15vw,19px)}
+  .dl .due .abs{display:block;color:var(--muted);font-size:.78em}
+  .dl .est{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:6px;border:1px dashed var(--faint);
+      color:var(--faint);font-size:.72em;letter-spacing:.1em}
+  .dl .where{font-family:var(--jp);color:var(--muted);font-size:clamp(12px,1.05vw,17px);line-height:1.35}
+  .dlfoot{font-family:var(--mono);color:var(--faint);font-size:clamp(10px,.8vw,12px);letter-spacing:.08em;padding-top:10px}
+
   @media (max-aspect-ratio:1/1){
+    .nh{flex-direction:column;align-items:flex-start}
+    .nh .photo{width:clamp(140px,40vw,260px)}
+    .dl .row{grid-template-columns:70px 1fr}
+    .dl .where,.dl .due{grid-column:2}
     .rail{display:none}
     h1.title{font-size:clamp(30px,8vw,56px);max-width:none}
     .card{grid-template-columns:1fr;max-width:none}
@@ -332,6 +377,56 @@ function buildSlide(s,i,total){
   const rel=Math.round((s.relevance ?? 0)*100);
   const kind=(s.kind||'paper');
   const kindLabel={paper:'PAPER',press:'PRESS',funding:'FUNDING'}[kind]||kind.toUpperCase();
+  const idxHtml=`<div class="idx">${String(i+1).padStart(2,'0')}<small>/${String(total).padStart(2,'0')}</small></div>`;
+  if(kind==='newhire'){
+    const edu=(s.education||[]).map(e=>`<li>${esc(e)}</li>`).join('');
+    el.innerHTML=`
+    <div class="spine"></div>
+    <div class="col">
+      <div class="eyebrow"><span class="tag">Team</span><span class="kind">NEW HIRE</span></div>
+      <div class="nh">
+        ${s.photo?`<div class="photo"><img src="${esc(s.photo)}" alt="${esc(s.name||'')}" onerror="this.closest('.photo').remove()"></div>`:''}
+        <div class="txt">
+          <div class="welcome">Welcome to the team</div>
+          <h1 class="title">${esc(s.name||'')}</h1>
+          ${s.start_date?`<div class="start">Joined <b>${esc(fmtDate(s.start_date))}</b></div>`:''}
+          ${edu?`<div class="sec"><div class="lab">Education</div><ul>${edu}</ul></div>`:''}
+          ${s.summary?`<div class="sec"><div class="lab">PhD Work</div><div class="sum">${esc(s.summary)}</div></div>`:''}
+        </div>
+      </div>
+    </div>
+    <div class="rail" style="width:auto">${idxHtml}</div>`;
+    return el;
+  }
+  if(kind==='deadlines'){
+    const today=new Date(); today.setHours(0,0,0,0);
+    const rows=(s.rows||[]).map(r=>{
+      const due=parseDate(r.next_due);
+      const days=due?Math.round((due-today)/86400000):null;
+      if(days===null||days<0) return '';            // 生成後に過ぎたものは隠す(週末など)
+      const abs=r.abstract_deadline&&r.abstract_deadline!==r.deadline
+        ?`<span class="abs">abstract ${esc(fmtDate(r.abstract_deadline))}</span>`:'';
+      const where=[r.conf_dates,r.location].filter(x=>x&&x!=='TBA').join(' · ')||'venue TBA';
+      return `<div class="row ${days<=14?'soon':''}">
+        <div class="left">${days===0?'TODAY':days}<small>${days===0?'':(days===1?'DAY':'DAYS')}</small></div>
+        <div><div class="name">${esc(r.short)}${r.field?`<span class="fld">${esc(r.field)}</span>`:''}</div>
+             ${r.note?`<div class="note">${esc(r.note)}</div>`:''}</div>
+        <div class="due">${esc(fmtDate(r.deadline))}${r.tz?` <span style="color:var(--faint)">${esc(r.tz)}</span>`:''}${r.estimated?'<span class="est">EST.</span>':''}${abs}</div>
+        <div class="where">${esc(where)}</div>
+      </div>`;
+    }).join('');
+    el.innerHTML=`
+    <div class="spine"></div>
+    <div class="col">
+      <div class="eyebrow"><span class="tag">Lab</span><span class="kind">DEADLINES</span>
+        <span class="cat">next ${esc(String(s.window_days||90))} days</span></div>
+      <h1 class="title" style="max-width:none">${esc(s.title||'Upcoming Paper Deadlines')}</h1>
+      <div class="dl">${rows||'<div class="note">No deadlines in the window.</div>'}</div>
+      <div class="dlfoot">EST. = estimated from last year's date — check the official CFP before planning.</div>
+    </div>
+    <div class="rail" style="width:auto">${idxHtml}</div>`;
+    return el;
+  }
   if(s._isCard && s.card){
     const c=s.card;
     el.innerHTML=`
@@ -452,6 +547,9 @@ function togglePause(){
 }
 
 /* utils */
+function parseDate(s){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?new Date(+m[1],+m[2]-1,+m[3]):null;}
+function fmtDate(s){const d=parseDate(s);if(!d)return s||'';
+  return d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function hexA(hex,a){const h=hex.replace('#','');const n=parseInt(h.length===3?h.split('').map(x=>x+x).join(''):h,16);
   return `rgba(${(n>>16)&255},${(n>>8)&255},${n&255},${a})`;}

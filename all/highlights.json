@@ -549,6 +549,146 @@
       "ref": "arXiv:2612.04027v2",
       "date": "2026-12-02",
       "url": "https://arxiv.org/abs/2612.04027v2"
+    },
+    {
+      "kind": "deadlines",
+      "project": "GENERAL",
+      "title": "Upcoming Paper Deadlines",
+      "window_days": 90,
+      "rows": [
+        {
+          "short": "ARR Oct '26 → NAACL/COLING",
+          "field": "NLP",
+          "note": "commitment deadline",
+          "deadline": "2026-12-23",
+          "abstract_deadline": "",
+          "next_due": "2026-12-23",
+          "tz": "AoE",
+          "conf_dates": "NAACL Jun 1–5 / COLING May 9–14, 2027",
+          "location": "San Francisco / Macau",
+          "estimated": false,
+          "url": "https://aclrollingreview.org/dates"
+        },
+        {
+          "short": "ARR Jan '27 → ACL 2027",
+          "field": "NLP",
+          "note": "",
+          "deadline": "2027-01-04",
+          "abstract_deadline": "",
+          "next_due": "2027-01-04",
+          "tz": "AoE",
+          "conf_dates": "Aug 17–22, 2027",
+          "location": "Kyoto, Japan",
+          "estimated": false,
+          "url": "https://2027.aclweb.org/calls/main/"
+        },
+        {
+          "short": "IJCAI-27",
+          "field": "AI/ML",
+          "note": "",
+          "deadline": "2027-01-11",
+          "abstract_deadline": "2027-01-04",
+          "next_due": "2027-01-04",
+          "tz": "AoE",
+          "conf_dates": "Aug 7–13, 2027",
+          "location": "Kyoto, Japan",
+          "estimated": false,
+          "url": "https://2027.ijcai.org/"
+        },
+        {
+          "short": "ICML 2027",
+          "field": "AI/ML",
+          "note": "",
+          "deadline": "2027-01-22",
+          "abstract_deadline": "2027-01-14",
+          "next_due": "2027-01-14",
+          "tz": "AoE",
+          "conf_dates": "Jul 31–Aug 6, 2027",
+          "location": "Rio de Janeiro, Brazil",
+          "estimated": false,
+          "url": "https://icml.cc/Conferences/2027"
+        },
+        {
+          "short": "CHI 2027 Posters / Demos",
+          "field": "HCI",
+          "note": "",
+          "deadline": "2027-01-21",
+          "abstract_deadline": "",
+          "next_due": "2027-01-21",
+          "tz": "AoE",
+          "conf_dates": "May 10–14, 2027",
+          "location": "Pittsburgh, USA",
+          "estimated": false,
+          "url": "https://chi2027.acm.org/authors/posters/"
+        },
+        {
+          "short": "CogSci 2027",
+          "field": "Cognitive Sci.",
+          "note": "",
+          "deadline": "2027-02-01",
+          "abstract_deadline": "",
+          "next_due": "2027-02-01",
+          "tz": "UTC-11",
+          "conf_dates": "Jul 28–31, 2027",
+          "location": "Bilbao, Spain",
+          "estimated": false,
+          "url": "https://cognitivesciencesociety.org/cogsci-2027/"
+        },
+        {
+          "short": "KDD 2027 (Cycle 2)",
+          "field": "AI/ML",
+          "note": "",
+          "deadline": "2027-02-08",
+          "abstract_deadline": "2027-02-01",
+          "next_due": "2027-02-01",
+          "tz": "AoE",
+          "conf_dates": "Aug 2027",
+          "location": "San Jose, USA",
+          "estimated": true,
+          "url": "https://kdd2027.kdd.org/research-track-call-for-papers/"
+        },
+        {
+          "short": "Interspeech 2027",
+          "field": "Speech",
+          "note": "",
+          "deadline": "2027-02-09",
+          "abstract_deadline": "",
+          "next_due": "2027-02-09",
+          "tz": "",
+          "conf_dates": "Aug 29–Sep 2, 2027",
+          "location": "São Paulo, Brazil",
+          "estimated": false,
+          "url": "https://interspeech2027.org/call-for-papers/"
+        },
+        {
+          "short": "HFES ASPIRE 2027",
+          "field": "HCI",
+          "note": "",
+          "deadline": "2027-02-16",
+          "abstract_deadline": "",
+          "next_due": "2027-02-16",
+          "tz": "ET",
+          "conf_dates": "Sep 27–Oct 1, 2027",
+          "location": "Grand Rapids, USA",
+          "estimated": true,
+          "url": "https://www.hfes.org/Events/ASPIRE-International-Annual-Meeting/Call-for-Submissions"
+        },
+        {
+          "short": "ICCV 2027",
+          "field": "Vision",
+          "note": "",
+          "deadline": "2027-03-07",
+          "abstract_deadline": "2027-03-03",
+          "next_due": "2027-03-03",
+          "tz": "HST",
+          "conf_dates": "Oct 3–7, 2027",
+          "location": "TBA",
+          "estimated": true,
+          "url": "https://iccv.thecvf.com/Conferences/2027/Dates"
+        }
+      ],
+      "generated": "2026-12-05",
+      "url": ""
     }
   ]
 }

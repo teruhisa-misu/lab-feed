@@ -302,6 +302,19 @@
           "url": "https://cognitivesciencesociety.org/cogsci-2027/"
         },
         {
+          "short": "IMWUT (Feb '27) → UbiComp",
+          "field": "Ubicomp",
+          "note": "journal; Feb 1 papers can reach UbiComp/ISWC 2027",
+          "deadline": "2027-02-01",
+          "abstract_deadline": "",
+          "next_due": "2027-02-01",
+          "tz": "AoE",
+          "conf_dates": "Oct 3–7, 2027",
+          "location": "Seoul, South Korea",
+          "estimated": false,
+          "url": "https://dl.acm.org/journal/imwut/how-to-submit"
+        },
+        {
           "short": "Interspeech 2027",
           "field": "Speech",
           "note": "",
@@ -429,6 +442,19 @@
           "location": "Reykjavík, Iceland",
           "estimated": true,
           "url": "https://iva.acm.org/2027/"
+        },
+        {
+          "short": "SIGDIAL 2027",
+          "field": "Dialogue",
+          "note": "",
+          "deadline": "2027-04-20",
+          "abstract_deadline": "2027-04-13",
+          "next_due": "2027-04-13",
+          "tz": "AoE",
+          "conf_dates": "TBA",
+          "location": "TBA",
+          "estimated": true,
+          "url": "https://www.sigdial.org/"
         }
       ],
       "page": 2,
@@ -443,19 +469,6 @@
       "window_days": 180,
       "rows": [
         {
-          "short": "SIGDIAL 2027",
-          "field": "Dialogue",
-          "note": "",
-          "deadline": "2027-04-20",
-          "abstract_deadline": "2027-04-13",
-          "next_due": "2027-04-13",
-          "tz": "AoE",
-          "conf_dates": "TBA",
-          "location": "TBA",
-          "estimated": true,
-          "url": "https://www.sigdial.org/"
-        },
-        {
           "short": "ICMI 2027",
           "field": "Multimodal",
           "note": "",
@@ -467,6 +480,19 @@
           "location": "TBA",
           "estimated": true,
           "url": "https://icmi.acm.org/"
+        },
+        {
+          "short": "IMWUT (May '27) → UbiComp",
+          "field": "Ubicomp",
+          "note": "journal; UbiComp/ISWC 2027 or 2028 (by issue)",
+          "deadline": "2027-05-01",
+          "abstract_deadline": "",
+          "next_due": "2027-05-01",
+          "tz": "AoE",
+          "conf_dates": "Oct 3–7, 2027",
+          "location": "Seoul, South Korea",
+          "estimated": false,
+          "url": "https://dl.acm.org/journal/imwut/how-to-submit"
         },
         {
           "short": "NeurIPS 2027",
@@ -508,19 +534,6 @@
           "url": "https://aclrollingreview.org/dates"
         },
         {
-          "short": "HAI 2027",
-          "field": "Social AI",
-          "note": "full papers",
-          "deadline": "2027-06-05",
-          "abstract_deadline": "",
-          "next_due": "2027-06-05",
-          "tz": "AoE",
-          "conf_dates": "TBA",
-          "location": "TBA",
-          "estimated": true,
-          "url": "https://hai-conference.net/"
-        },
-        {
           "short": "HCOMP 2027",
           "field": "Human-AI",
           "note": "",
@@ -532,6 +545,20 @@
           "location": "Tokyo, Japan",
           "estimated": true,
           "url": "https://hcomp.acm.org/2027/"
+        },
+        {
+          "short": "CSCW 2027",
+          "field": "CSCW",
+          "note": "rolling submission to PACM HCI; accepted before the program is set → present at CSCW 2027",
+          "deadline": "",
+          "abstract_deadline": "",
+          "next_due": "",
+          "tz": "",
+          "rolling": true,
+          "conf_dates": "Oct 16–20, 2027",
+          "location": "Philadelphia, USA",
+          "estimated": false,
+          "url": "https://cscw.acm.org/2027/submit/"
         }
       ],
       "page": 3,

@@ -414,6 +414,16 @@ function buildSlide(s,i,total){
   if(kind==='deadlines'){
     const today=new Date(); today.setHours(0,0,0,0);
     const rows=(s.rows||[]).map(r=>{
+      if(r.rolling){                                // 締め切りなし(ローリング投稿)
+        const where=[r.conf_dates,r.location].filter(x=>x&&x!=='TBA').join(' · ')||'venue TBA';
+        return `<div class="row">
+          <div class="left" style="font-size:calc(clamp(11px,.95vw,17px)*var(--dls));letter-spacing:.12em;font-family:var(--mono)">ROLLING</div>
+          <div><div class="name">${esc(r.short)}${r.field?`<span class="fld">${esc(r.field)}</span>`:''}</div>
+               ${r.note?`<div class="note">${esc(r.note)}</div>`:''}</div>
+          <div class="due">no fixed deadline</div>
+          <div class="where">${esc(where)}</div>
+        </div>`;
+      }
       const due=parseDate(r.next_due);
       const days=due?Math.round((due-today)/86400000):null;
       if(days===null||days<0) return '';            // 生成後に過ぎたものは隠す(週末など)

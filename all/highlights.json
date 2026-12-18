@@ -563,7 +563,7 @@
       "kind": "deadlines",
       "project": "GENERAL",
       "title": "Upcoming Paper Deadlines",
-      "window_days": 90,
+      "window_days": 180,
       "rows": [
         {
           "short": "ARR Oct '26 → NAACL/COLING",
@@ -696,6 +696,150 @@
           "url": "https://iccv.thecvf.com/Conferences/2027/Dates"
         }
       ],
+      "page": 1,
+      "pages": 2,
+      "generated": "2026-12-17",
+      "url": ""
+    },
+    {
+      "kind": "deadlines",
+      "project": "GENERAL",
+      "title": "Upcoming Paper Deadlines",
+      "window_days": 180,
+      "rows": [
+        {
+          "short": "ARR Mar '27",
+          "field": "NLP",
+          "note": "",
+          "deadline": "2027-03-15",
+          "abstract_deadline": "",
+          "next_due": "2027-03-15",
+          "tz": "AoE",
+          "conf_dates": "",
+          "location": "",
+          "estimated": true,
+          "url": "https://aclrollingreview.org/dates"
+        },
+        {
+          "short": "ACM MM 2027",
+          "field": "Multimedia",
+          "note": "",
+          "deadline": "2027-04-01",
+          "abstract_deadline": "2027-03-25",
+          "next_due": "2027-03-25",
+          "tz": "AoE",
+          "conf_dates": "Nov 8–12, 2027",
+          "location": "Hong Kong",
+          "estimated": true,
+          "url": "https://2027.acmmm.org/"
+        },
+        {
+          "short": "COLM 2027",
+          "field": "NLP",
+          "note": "",
+          "deadline": "2027-03-31",
+          "abstract_deadline": "2027-03-26",
+          "next_due": "2027-03-26",
+          "tz": "AoE",
+          "conf_dates": "TBA",
+          "location": "TBA",
+          "estimated": true,
+          "url": "https://colm.cc/"
+        },
+        {
+          "short": "ACII 2027",
+          "field": "Affective Comp.",
+          "note": "",
+          "deadline": "2027-03-27",
+          "abstract_deadline": "",
+          "next_due": "2027-03-27",
+          "tz": "AoE",
+          "conf_dates": "TBA",
+          "location": "TBA",
+          "estimated": true,
+          "url": "https://acii-conf.net"
+        },
+        {
+          "short": "UIST 2027",
+          "field": "HCI",
+          "note": "",
+          "deadline": "2027-04-07",
+          "abstract_deadline": "2027-03-31",
+          "next_due": "2027-03-31",
+          "tz": "",
+          "conf_dates": "Oct 26–29, 2027",
+          "location": "Vienna, Austria",
+          "estimated": false,
+          "url": "https://uist.acm.org/"
+        },
+        {
+          "short": "IVA 2027",
+          "field": "Social AI",
+          "note": "",
+          "deadline": "2027-04-10",
+          "abstract_deadline": "2027-04-03",
+          "next_due": "2027-04-03",
+          "tz": "AoE",
+          "conf_dates": "TBA",
+          "location": "TBA",
+          "estimated": true,
+          "url": "https://iva.acm.org/"
+        },
+        {
+          "short": "SIGDIAL 2027",
+          "field": "Dialogue",
+          "note": "",
+          "deadline": "2027-04-20",
+          "abstract_deadline": "2027-04-13",
+          "next_due": "2027-04-13",
+          "tz": "AoE",
+          "conf_dates": "TBA",
+          "location": "TBA",
+          "estimated": true,
+          "url": "https://www.sigdial.org/"
+        },
+        {
+          "short": "ICMI 2027",
+          "field": "Multimodal",
+          "note": "",
+          "deadline": "2027-04-23",
+          "abstract_deadline": "2027-04-13",
+          "next_due": "2027-04-13",
+          "tz": "AoE",
+          "conf_dates": "TBA",
+          "location": "TBA",
+          "estimated": true,
+          "url": "https://icmi.acm.org/"
+        },
+        {
+          "short": "NeurIPS 2027",
+          "field": "AI/ML",
+          "note": "",
+          "deadline": "2027-05-06",
+          "abstract_deadline": "2027-05-04",
+          "next_due": "2027-05-04",
+          "tz": "AoE",
+          "conf_dates": "TBA",
+          "location": "Europe (TBA)",
+          "estimated": true,
+          "url": "https://neurips.cc/"
+        },
+        {
+          "short": "AIES 2027",
+          "field": "AI & Society",
+          "note": "",
+          "deadline": "2027-05-21",
+          "abstract_deadline": "2027-05-14",
+          "next_due": "2027-05-14",
+          "tz": "AoE",
+          "conf_dates": "TBA",
+          "location": "TBA",
+          "estimated": true,
+          "url": "https://www.aies-conference.com/"
+        }
+      ],
+      "page": 2,
+      "pages": 2,
       "generated": "2026-12-17",
       "url": ""
     }

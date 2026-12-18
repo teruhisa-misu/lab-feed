@@ -471,7 +471,19 @@
           "location": "San Jose, USA",
           "estimated": true,
           "url": "https://kdd2027.kdd.org/research-track-call-for-papers/"
-        },
+        }
+      ],
+      "page": 1,
+      "pages": 3,
+      "generated": "2026-12-17",
+      "url": ""
+    },
+    {
+      "kind": "deadlines",
+      "project": "GENERAL",
+      "title": "Upcoming Paper Deadlines",
+      "window_days": 180,
+      "rows": [
         {
           "short": "Interspeech 2027",
           "field": "Speech",
@@ -510,19 +522,7 @@
           "location": "TBA",
           "estimated": true,
           "url": "https://iccv.thecvf.com/Conferences/2027/Dates"
-        }
-      ],
-      "page": 1,
-      "pages": 2,
-      "generated": "2026-12-17",
-      "url": ""
-    },
-    {
-      "kind": "deadlines",
-      "project": "GENERAL",
-      "title": "Upcoming Paper Deadlines",
-      "window_days": 180,
-      "rows": [
+        },
         {
           "short": "ARR Mar '27",
           "field": "NLP",
@@ -574,7 +574,19 @@
           "location": "TBA",
           "estimated": true,
           "url": "https://acii-conf.net"
-        },
+        }
+      ],
+      "page": 2,
+      "pages": 3,
+      "generated": "2026-12-17",
+      "url": ""
+    },
+    {
+      "kind": "deadlines",
+      "project": "GENERAL",
+      "title": "Upcoming Paper Deadlines",
+      "window_days": 180,
+      "rows": [
         {
           "short": "UIST 2027",
           "field": "HCI",
@@ -652,10 +664,23 @@
           "location": "TBA",
           "estimated": true,
           "url": "https://www.aies-conference.com/"
+        },
+        {
+          "short": "ARR May '27 → EMNLP 2027",
+          "field": "NLP",
+          "note": "",
+          "deadline": "2027-05-24",
+          "abstract_deadline": "",
+          "next_due": "2027-05-24",
+          "tz": "AoE",
+          "conf_dates": "TBA",
+          "location": "TBA",
+          "estimated": true,
+          "url": "https://aclrollingreview.org/dates"
         }
       ],
-      "page": 2,
-      "pages": 2,
+      "page": 3,
+      "pages": 3,
       "generated": "2026-12-17",
       "url": ""
     }

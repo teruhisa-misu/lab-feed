@@ -415,6 +415,19 @@
           "url": "https://2027.ijcai.org/"
         },
         {
+          "short": "DIS 2027",
+          "field": "HCI",
+          "note": "papers & pictorials",
+          "deadline": "2027-01-18",
+          "abstract_deadline": "2027-01-11",
+          "next_due": "2027-01-11",
+          "tz": "AoE",
+          "conf_dates": "Jun 28–Jul 2, 2027",
+          "location": "Stockholm, Sweden",
+          "estimated": false,
+          "url": "https://dis.acm.org/2027/call-for-papers/"
+        },
+        {
           "short": "ICML 2027",
           "field": "AI/ML",
           "note": "",
@@ -478,19 +491,6 @@
           "location": "Seoul, South Korea",
           "estimated": false,
           "url": "https://dl.acm.org/journal/imwut/how-to-submit"
-        },
-        {
-          "short": "Interspeech 2027",
-          "field": "Speech",
-          "note": "",
-          "deadline": "2027-02-09",
-          "abstract_deadline": "",
-          "next_due": "2027-02-09",
-          "tz": "",
-          "conf_dates": "Aug 29–Sep 2, 2027",
-          "location": "São Paulo, Brazil",
-          "estimated": false,
-          "url": "https://interspeech2027.org/call-for-papers/"
         }
       ],
       "page": 1,
@@ -505,6 +505,19 @@
       "window_days": 180,
       "rows": [
         {
+          "short": "Interspeech 2027",
+          "field": "Speech",
+          "note": "",
+          "deadline": "2027-02-09",
+          "abstract_deadline": "",
+          "next_due": "2027-02-09",
+          "tz": "",
+          "conf_dates": "Aug 29–Sep 2, 2027",
+          "location": "São Paulo, Brazil",
+          "estimated": false,
+          "url": "https://interspeech2027.org/call-for-papers/"
+        },
+        {
           "short": "HFES ASPIRE 2027",
           "field": "HCI",
           "note": "",
@@ -516,6 +529,19 @@
           "location": "Grand Rapids, USA",
           "estimated": true,
           "url": "https://www.hfes.org/Events/ASPIRE-International-Annual-Meeting/Call-for-Submissions"
+        },
+        {
+          "short": "IROS 2027",
+          "field": "Robotics",
+          "note": "",
+          "deadline": "2027-03-01",
+          "abstract_deadline": "",
+          "next_due": "2027-03-01",
+          "tz": "PST (TBC)",
+          "conf_dates": "Sep 27–Oct 1, 2027",
+          "location": "Florence, Italy",
+          "estimated": true,
+          "url": "https://2027.ieee-iros.org/"
         },
         {
           "short": "ICCV 2027",
@@ -594,7 +620,19 @@
           "location": "Vienna, Austria",
           "estimated": false,
           "url": "https://uist.acm.org/"
-        },
+        }
+      ],
+      "page": 2,
+      "pages": 3,
+      "generated": "2026-12-18",
+      "url": ""
+    },
+    {
+      "kind": "deadlines",
+      "project": "GENERAL",
+      "title": "Upcoming Paper Deadlines",
+      "window_days": 180,
+      "rows": [
         {
           "short": "IVA 2027",
           "field": "Social AI",
@@ -620,19 +658,7 @@
           "location": "TBA",
           "estimated": true,
           "url": "https://www.sigdial.org/"
-        }
-      ],
-      "page": 2,
-      "pages": 3,
-      "generated": "2026-12-18",
-      "url": ""
-    },
-    {
-      "kind": "deadlines",
-      "project": "GENERAL",
-      "title": "Upcoming Paper Deadlines",
-      "window_days": 180,
-      "rows": [
+        },
         {
           "short": "ICMI 2027",
           "field": "Multimodal",

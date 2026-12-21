@@ -2,7 +2,7 @@
   "meta": {
     "title": "This Week in Research",
     "subtitle": "CHARM · pHRI · TACTILE · EXPRESSIVE",
-    "generated": "2026-12-18"
+    "generated": "2026-12-21"
   },
   "slides": [
     {
@@ -24,64 +24,110 @@
       "kind": "paper",
       "project": "CHARM",
       "category": "cs.RO",
-      "relevance": 0.9,
-      "title": "Force Sensorless Learning-Based Adaptive Admittance Control for Cooperative Dual-Arm Manipulations",
-      "tldr": "Sensorless force estimation with RL-adaptive admittance for dual-arm cooperative manipulation",
-      "highlight": "This work addresses adaptive compliance in physical human-robot interaction by combining a neural-network-based force observer with reinforcement learning for online stiffness adjustment, offering a sensorless approach that could inform how embodied social robots like Haru maintain safe and adaptive physical interaction without costly force/torque sensors.",
+      "relevance": 0.75,
+      "title": "Force-Aware Keypoint Policies: Visuo-Tactile Generalization for Tool-Use",
+      "tldr": "Visuo-tactile framework enabling zero-shot generalization of robotic tool manipulation across unseen tools",
+      "highlight": "This work introduces a visuo-tactile policy that fuses visual keypoints with tactile force anticipation via cross-attention, enabling a robot to generalize tool-use skills to unseen tongs and out-of-distribution pick positions without additional training data.",
       "funding": "",
-      "image": "https://arxiv.org/html/2612.27036v1/Diagram.png",
+      "image": "https://arxiv.org/html/2612.30865v1/Figure/ponti.png",
       "tier": "match",
       "card": {
-        "one_liner": "Sensorless force estimation via NN-compensated momentum observer plus PPO-adaptive admittance stiffness enables compliant dual-arm manipulation without force sensors.",
-        "key_idea": "Momentum observer with a 3-layer NN compensates residual force-estimation errors; a PPO policy trained in MuJoCo adjusts Cartesian translational stiffness online for adaptive admittance control.",
-        "evaluation": "Tested on two UFactory xArm7 arms and in MuJoCo; compared PPO-adaptive stiffness against fixed low/high stiffness baselines on tracking error and force estimation; qualitative plots only, no quantitative metrics reported.",
-        "limitation": "No quantitative benchmarks or statistical comparisons; NN trained on only eight trajectories; sim-to-real robustness and 6-DOF wrench estimation left for future work.",
+        "one_liner": "Fusing visual keypoints with tactile signals to anticipate tool force enables zero-shot transfer of tong-use skills to unseen tools.",
+        "key_idea": "DIFT-based keypoints and tactile history are fused via cross-attention to predict future force, conditioning an ACT transformer policy for force-aware tool manipulation.",
+        "evaluation": "Real robot, 6 tongs (3 held out), 55 demos, 3 trials/condition; outperforms image-only and image+tactile ablations; DP and FTF baselines rarely succeeded unseen.",
+        "limitation": "Very few trials per condition (3) and single seed; keypoint detection fails under occlusion; baseline comparisons and multi-finger results are qualitative only.",
         "from_body": true
       },
-      "authors": "Nuo Chen et al.",
-      "ref": "arXiv:2612.27036v1",
-      "date": "2026-12-16",
-      "url": "https://arxiv.org/abs/2612.27036v1"
+      "authors": "Yuka Ariki et al.",
+      "ref": "arXiv:2612.30865v1",
+      "date": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.30865v1"
     },
     {
       "kind": "paper",
       "project": "CHARM",
       "category": "cs.RO",
-      "relevance": 0.65,
-      "title": "COOK-E: Beyond Solo Tasks, Towards Human-Robot Collaboration in Long-Horizon Kitchen Tasks",
-      "tldr": "HRC BENCHMARK SHOWS ROBOTS STILL HINDER HUMAN TEAMS IN SHARED KITCHEN TASKS",
-      "highlight": "This benchmark for human-robot collaboration reveals that current embodied agents degrade team performance compared to humans working alone, due to compounding failures in manipulation, planning, and latency—insights directly relevant to designing socially competent robots capable of seamless embodied collaboration in the spirit of RwB.",
+      "relevance": 0.6,
+      "title": "TacMimic: Tactile-Aware World Model Is All You Need for Dexterous Hand-Object Tracking Control",
+      "tldr": "Tactile-aware world model for dexterous hand-object tracking via MBRL",
+      "highlight": "TacMimic demonstrates how contact-rich, multi-scale interaction dynamics can be captured through structured tactile encoding and recursive world-model rollouts, a technique relevant to MIMIC's challenge of modeling fine-grained agent-environment interactions in hybrid human-AI societies.",
       "funding": "",
-      "image": "https://arxiv.org/html/2612.27404v1/tasks_y.png",
+      "image": "https://arxiv.org/html/2612.30622v1/overview.png",
       "tier": "match",
       "card": {
-        "one_liner": "COOK-E benchmark shows current embodied agents and VLA models underperform humans working alone in collaborative kitchen tasks.",
-        "key_idea": "Five long-horizon kitchen tasks with an adaptive VLM-driven human partner, evaluating manipulation, planning, communication, and latency across four modes.",
-        "evaluation": "Evaluated GPT-6 Astra, Gemini 4 Argon, Claude Opus 5.5, Claude Fable 5.2, π0.5, MolmoAct 2 in sim and real world; six metrics; consistent failure patterns across settings.",
-        "limitation": "Only five kitchen tasks; simulated human partner may not capture full human diversity; VLA models evaluated zero-shot without collaborative fine-tuning.",
+        "one_liner": "TacMimic uses tactile signals in a differentiable world model during training to enable precise dexterous hand-object tracking without tactile sensors at deployment.",
+        "key_idea": "A tactile-aware differentiable world model jointly predicts motion and regional contact forces across 21 hand regions, propagating predicted contact states through imagined rollouts for policy gradient optimization.",
+        "evaluation": "Evaluated on pen-spinning in simulation (17 placements) and zero-shot real-world transfer to Wuji Hand 2; outperforms SuperMimic baseline by 52.5% position and 39.9% axis error reduction.",
+        "limitation": "Tested on a single pen design and one reference motion; transfer to different objects, motions, and hardware repeatability remain unvalidated.",
         "from_body": true
       },
-      "authors": "Jin Hyeon Kim et al.",
-      "ref": "arXiv:2612.27404v1",
-      "date": "2026-12-16",
-      "url": "https://arxiv.org/abs/2612.27404v1"
+      "authors": "Zhaoyang Liu et al.",
+      "ref": "arXiv:2612.30622v1",
+      "date": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.30622v1"
+    },
+    {
+      "kind": "paper",
+      "project": "CHARM",
+      "category": "cs.RO",
+      "relevance": 0.6,
+      "title": "TacFRS: Plug-in Flow Reversal for High-Frequency Tactile Revision of VLA Models",
+      "tldr": "Lightweight tactile correction framework boosts VLA manipulation performance via flow-reversal-based action revision",
+      "highlight": "TacFRS equips pretrained flow-based vision-language-action models with high-frequency tactile feedback through a frozen-base asymmetric encoder-decoder architecture, improving average success rates by over 12 percentage points across real-world contact-rich manipulation tasks without retraining the base policy.",
+      "funding": "",
+      "image": "https://arxiv.org/html/2612.30045v1/overview.png",
+      "tier": "match",
+      "card": {
+        "one_liner": "TacFRS adds high-frequency tactile action correction to frozen flow-based VLAs via flow reversal, improving success on four real-world tasks.",
+        "key_idea": "Finite-step flow reversal encodes VLA actions into structured noise; a tactile-conditioned Transformer decoder revises actions at high frequency using tactile-gated supervision.",
+        "evaluation": "Four real-world tasks, 20 trials each, two VLA backbones (π₀.₅, SmolVLA); outperforms RDP, DECO, VLA-Touch; ablations support design choices; results appear trustworthy.",
+        "limitation": "Requires flow-based backbones, adds reverse-integration overhead; tactile gate measures deviation not correction necessity; transfer to unseen tasks untested.",
+        "from_body": true
+      },
+      "authors": "Chaoyi Liu et al.",
+      "ref": "arXiv:2612.30045v1",
+      "date": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.30045v1"
     },
     {
       "kind": "paper",
       "project": "CHARM",
       "category": "cs.RO",
       "relevance": 0.55,
+      "title": "ViViTac: A Gripper with Vision, Vibration, and Tactile Sensing for Operating Hinged Tools",
+      "tldr": "MULTIMODAL GRIPPER COMBINING VISION, VIBRATION, AND TACTILE SENSING TO MANIPULATE HINGED TOOLS WITH HIGH PRECISION",
+      "highlight": "This work demonstrates how fusing visual, tactile, and vibration sensing enables robust real-world tool manipulation, a multimodal perception paradigm relevant to HyECHO's goal of hybrid human-AI social state recognition through diverse sensory channels.",
+      "funding": "",
+      "image": "https://arxiv.org/html/2612.28134v1/Fig01_Cover_v9.png",
+      "tier": "related",
+      "card": {
+        "one_liner": "ViViTac is a multimodal gripper combining vision, tactile, and vibration sensing to autonomously operate unfixtured hinged tools like scissors and pliers.",
+        "key_idea": "Linear-drive gripper with compliant fork slots, tri-view split-camera optics, and PCB-mounted microphones enables in-grasp tool identification, handle-length estimation, and vibration-triggered cut detection.",
+        "evaluation": "Tested on five scissors and nine unseen tools; 98.1% identification accuracy, 1.11 mm handle-length MAE, 69/70 cut detections, 88% cutting success vs ≤18% in ablations. Results appear solid but limited to paper cutting.",
+        "limitation": "Requires pre-stored blade parameters from a known tool library; degrades on unseen open-handle tools longer than 84 mm; assumes symmetric handles and pre-given cutting paths.",
+        "from_body": true
+      },
+      "authors": "Junhao Gong et al.",
+      "ref": "arXiv:2612.28134v1",
+      "date": "2026-12-17",
+      "url": "https://arxiv.org/abs/2612.28134v1"
+    },
+    {
+      "kind": "paper",
+      "project": "CHARM",
+      "category": "cs.RO",
+      "relevance": 0.5,
       "title": "ForceLab: A Benchmark for Exploring Force Integration in Contact-Rich Manipulation",
-      "tldr": "BENCHMARK UNIFYING FORCE/TORQUE AND VISION FOR CONTACT-RICH MANIPULATION POLICIES",
-      "highlight": "ForceLab provides a standardized eight-task benchmark for evaluating force-aware policy architectures in contact-rich manipulation, directly relevant to MOSAIC's physics/force-based skill estimation and human-AI coadaptation in assembly tasks like wire-harness work, where force/torque feedback is essential for regulating contact and assessing procedural proficiency.",
+      "tldr": "BENCHMARK FOR FORCE-AWARE POLICY DESIGN IN CONTACT-RICH MANIPULATION",
+      "highlight": "This benchmark systematically evaluates force/torque integration architectures for contact-rich manipulation, directly informing the physics- and force-based skill estimation that underpins MOSAIC's approach to co-adaptive human-AI assembly tasks.",
       "funding": "",
       "image": "https://arxiv.org/html/2612.28978v1/forcelab_overview.png",
       "tier": "related",
       "card": {
-        "one_liner": "ForceLab is an eight-task simulation benchmark enabling controlled comparison of force/torque integration designs for contact-rich manipulation policies.",
-        "key_idea": "Unified benchmark with matched interfaces, demos, and evaluations; MoE fusion with multi-step force history yields best success and contact-process metrics across tasks.",
-        "evaluation": "Eight tasks on ManiSkill with Franka Panda; compares five architectures on DP and GR00T N1.7 using success rates and eight contact-process diagnostics across five seeds.",
-        "limitation": "Simulation-only with fixed third-person camera; no real-robot transfer, sensor noise, or bimanual/mobile manipulation evaluated.",
+        "one_liner": "ForceLab is an eight-task simulation benchmark enabling controlled comparison of force/torque integration designs for contact-rich manipulation.",
+        "key_idea": "Unified benchmark with matched interfaces, demos, and evaluation; compares force encoding/fusion architectures and history length; MoE fusion with multi-step wrench inputs performs best.",
+        "evaluation": "Eight tasks, five seeds × 20 episodes, success rates plus eight contact-process diagnostics; tested on DP and GR00T N1.7; results consistent across tasks and paradigms.",
+        "limitation": "Simulation-only with Franka Panda; real-robot transfer, sensor noise, and bimanual/mobile settings remain untested.",
         "from_body": true
       },
       "authors": "Linqi Han et al.",
@@ -93,110 +139,64 @@
       "kind": "paper",
       "project": "CHARM",
       "category": "cs.RO",
-      "relevance": 0.55,
-      "title": "Efficient Graph-based Tactile Processing with Canonical Marker Coding",
-      "tldr": "GRAPH-BASED TACTILE SENSING WITH CANONICAL MARKER CODING AND GNNs",
-      "highlight": "This work introduces Canonical Marker Coding for single-frame graph construction from marker-vision-based tactile sensors and a dedicated GNN model (TacGNN) that outperforms image-based approaches on pose estimation at 260 FPS, offering a fast and efficient pathway for graph-based tactile intelligence.",
+      "relevance": 0.45,
+      "title": "Flow-GRO: A Conditioned-Source Action Head for Flow-Matching Vision-Language-Action Models",
+      "tldr": "CONDITIONED-SOURCE ACTION HEAD FOR FLOW-MATCHING ROBOT POLICIES",
+      "highlight": "This work improves flow-matching VLA policies by learning a conditioned source distribution and comparing candidate action-generation paths, a technique that could inform how HyECHO models the joint evolution of human and AI agent states in multimodal team perception.",
       "funding": "",
-      "image": "https://arxiv.org/html/2612.26967v1/figures/marker_sorting.png",
+      "image": "https://arxiv.org/html/2612.30686v1/teaser.png",
       "tier": "related",
       "card": {
-        "one_liner": "Canonical Marker Coding plus a tailored GNN (TacGNN) enables fast, accurate pose estimation from marker-based tactile sensors.",
-        "key_idea": "CMC assigns marker indices per-frame via ring-based local geometric search (0.67–1.69 ms); TacGNN uses a new TacConv operator with absolute marker positions on a fixed pre-computed graph.",
-        "evaluation": "Four TacTip datasets (three surfaces, three marker arrays); compared against Tac-VGNN, CNN, FCN with MAE; ablations on GC operator, features, graph construction; 5-fold cross-validation; results consistent across datasets.",
-        "limitation": "CMC fails under highly localized pinching that overlaps ring hierarchies; validated only on TacTip sensors and contact-pose estimation, not broader tactile tasks.",
+        "one_liner": "Flow-GRO compares candidate action-generation starts via terminal-action errors to improve flow-matching VLA policies.",
+        "key_idea": "Conditioned-source action head with Group-Relative Optimization comparing paired candidate starts, linear path-state matching, APOS/ASA action modeling, and Attention Memory for history.",
+        "evaluation": "LIBERO (4 suites, 50 trials each) and 4 real-world Franka tasks (60 episodes); outperforms π₀.₅, VLA-Adapter-Pro, Cocos; ablations confirm each component's contribution.",
+        "limitation": "Real-world evaluation limited to 4 tasks with 200 demos each; GRO candidate groups add training-time compute; robustness across diverse robot platforms untested.",
         "from_body": true
       },
-      "authors": "Kaichen Shi et al.",
-      "ref": "arXiv:2612.26967v1",
-      "date": "2026-12-16",
-      "url": "https://arxiv.org/abs/2612.26967v1"
-    },
-    {
-      "kind": "paper",
-      "project": "CHARM",
-      "category": "cs.RO",
-      "relevance": 0.5,
-      "title": "SOFT-VLA: Vision-Language-Action Policy for Proprioception-free Soft Robot Control and Continual Manipulation",
-      "tldr": "Vision-language-action policy enables soft robot control without proprioceptive sensors",
-      "highlight": "This work demonstrates multimodal perception-action integration—combining visual observations, language goals, and action sequences—relevant to HyECHO's challenge of fusing diverse sensory streams for hybrid human-AI team state perception without reliance on specialized embedded sensors.",
-      "funding": "",
-      "image": "https://arxiv.org/html/2612.28667v1/soft_vla_abstract.png",
-      "tier": "related",
-      "card": {
-        "one_liner": "SOFT-VLA controls a soft pneumatic arm from vision and language alone—no proprioception—achieving 1.60 mm tracking error and 83.3% pick-and-place accuracy.",
-        "key_idea": "Compact multimodal policy (ResNet-18 + MiniLM + transformer) predicts relative pneumatic pressure changes from camera images, goal/language cues, and prior commands; uses demonstration replay for continual learning.",
-        "evaluation": "Evaluated in MuJoCo simulation on trajectory tracking (6 held-out shapes) and continual pick-and-place (3 objects); outperforms Diffusion Policy and RDT with far fewer parameters and training time; ablation confirms key components.",
-        "limitation": "Validated only in simulation on a single two-module arm with three objects; real-robot transfer, fabrication variability, and generalization to more complex tasks remain untested.",
-        "from_body": true
-      },
-      "authors": "Nilay Kushawaha et al.",
-      "ref": "arXiv:2612.28667v1",
-      "date": "2026-12-17",
-      "url": "https://arxiv.org/abs/2612.28667v1"
-    },
-    {
-      "kind": "paper",
-      "project": "CHARM",
-      "category": "cs.RO",
-      "relevance": 0.5,
-      "title": "DextraVerse: A Unified Platform for Tactile-Rich Bimanual Dexterous Manipulation",
-      "tldr": "UNIFIED PLATFORM FOR TACTILE-RICH DEXTEROUS MANIPULATION",
-      "highlight": "This work demonstrates that compact force-based tactile inputs improve manipulation task performance and shows how simulation-trained RL skills can assist real-world data collection, both of which are relevant to MOSAIC's physics/force-based skill estimation and adaptive human-AI coaching loops.",
-      "funding": "",
-      "image": "https://arxiv.org/html/2612.25982v1/firstpage_v2.png",
-      "tier": "related",
-      "card": {
-        "one_liner": "DextraVerse unifies teleoperation, tactile sensing, IL, and RL on a 58-DoF bimanual platform with shared interfaces.",
-        "key_idea": "Shared control and data interfaces connect teleoperation, multimodal tactile sensing, imitation learning, and reinforcement learning across simulation and real robots.",
-        "evaluation": "Tactile ablations across IL/RL tasks (3 seeds), RL-assisted demo collection, grasp-reward design (single seed), 7-agent RRM study; results plausible but some single-seed.",
-        "limitation": "Deformation maps increase memory 13–33% without consistent gains; real-world IL policy achieves only 25% success; single-operator efficiency claim.",
-        "from_body": true
-      },
-      "authors": "Xiangyu Chen et al.",
-      "ref": "arXiv:2612.25982v1",
-      "date": "2026-12-16",
-      "url": "https://arxiv.org/abs/2612.25982v1"
+      "authors": "Bofang Jia et al.",
+      "ref": "arXiv:2612.30686v1",
+      "date": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.30686v1"
     },
     {
       "kind": "paper",
       "project": "CHARM",
       "category": "cs.RO",
       "relevance": 0.45,
-      "title": "ViViTac: A Gripper with Vision, Vibration, and Tactile Sensing for Operating Hinged Tools",
-      "tldr": "MULTIMODAL GRIPPER COMBINING VISION, VIBRATION, AND TACTILE SENSING TO MANIPULATE HINGED TOOLS WITH HIGH ACCURACY",
-      "highlight": "This work demonstrates how fusing visual, tactile, and vibration sensing enables robust multimodal perception of tool state and interaction events, a capability relevant to HyECHO's goal of non-data-hungry multimodal social perception of hybrid human-AI team states.",
+      "title": "DexPrism: Decoupling Demonstration Futures into Latent Anticipation and Flow Correction for Dexterous VLAs",
+      "tldr": "DUAL-PATH SUPERVISION FRAMEWORK THAT DECOUPLES FUTURE-LATENT ANTICIPATION AND VELOCITY FLOW CORRECTION FOR DEXTEROUS MANIPULATION, BOOSTING VLA POLICY SUCCESS ACROSS EMBODIMENTS",
+      "highlight": "DexPrism's decomposition of demonstration trajectories into anticipatory latent alignment and contact-aware flow correction offers a complementary training signal to standard behavior cloning, a principle that resonates with MOSAIC's need to model how procedural and tacit skill unfolds over time in assembly tasks rather than from static snapshots alone.",
       "funding": "",
-      "image": "https://arxiv.org/html/2612.28134v1/Fig01_Cover_v9.png",
+      "image": "https://arxiv.org/html/2612.29869v1/dexprism_overview.png",
       "tier": "related",
       "card": {
-        "one_liner": "ViViTac is a multimodal gripper with vision, tactile, and vibration sensing that autonomously operates unfixtured hinged tools like scissors and pliers.",
-        "key_idea": "Linear-drive gripper with compliant fork slots, tri-view split-camera optics for tool ID and handle-length estimation, and structure-borne vibration for cut detection.",
-        "evaluation": "Tested on 5 scissors and 9 unseen tools; 98.1% ID accuracy, 1.11 mm handle-length MAE, 88% cutting success vs ≤18% in ablations; results appear thorough and trustworthy.",
-        "limitation": "Requires a stored blade-parameter library; handle-length estimation degrades ~4 mm on unseen open-handle tools longer than 84 mm; cutting paths must be pre-given.",
+        "one_liner": "DexPrism decouples demonstration futures into latent anticipation and flow correction, boosting dexterous VLA success by +10.6 pp.",
+        "key_idea": "Two training-only paths over a shared V-JEPA 2 latent space: action-conditioned future-latent alignment shapes VLM features, while privileged flow distillation trains a causal residual adapter; all future modules removed at deployment.",
+        "evaluation": "Evaluated on 11 DexJoCo tasks, DexJoCoX LinkerHand L20, and VTLA-Bench O6 with ablations against single-path variants, FLARE, and PFD; consistent gains across 10/11 tasks and cross-embodiment transfer.",
+        "limitation": "No physical robot validation; relies on simulator privileged states, offline future-latent precomputation, and a fixed 0.5 s lookahead horizon.",
         "from_body": true
       },
-      "authors": "Junhao Gong et al.",
-      "ref": "arXiv:2612.28134v1",
-      "date": "2026-12-17",
-      "url": "https://arxiv.org/abs/2612.28134v1"
+      "authors": "Zhibo Zhang et al.",
+      "ref": "arXiv:2612.29869v1",
+      "date": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.29869v1"
     },
     {
       "kind": "paper",
       "project": "CHARM",
       "category": "cs.HC",
-      "relevance": 0.35,
+      "relevance": 0.4,
       "title": "Wearable Haptic Feedback for Medical and Combat Medic Training: A Critical Review of Sensing, Actuation and Validation",
-      "tldr": "Critical review of wearable haptic interfaces for medical simulation training, proposing a task-to-cue framework linking sensing to validation endpoints",
-      "highlight": "This review's emphasis on multimodal integration, physiological signal characterization, and task-level evaluation of human performance resonates with HyECHO's goal of assessing hybrid human-AI team state through non-data-hungry multimodal perception, particularly in identifying how sensing modalities must be validated against meaningful task outcomes rather than component-level demonstrations.",
+      "tldr": "Critical review of wearable haptic interfaces for medical training, proposing a task-to-cue framework linking sensing to validation endpoints.",
+      "highlight": "This review's emphasis on multimodal integration, physiological signal characterization, and task-level evaluation of human performance resonates with HyECHO's goal of assessing hybrid human-AI team state, particularly in identifying how sensor fusion and validation frameworks can capture meaningful engagement and skill transfer in complex team settings.",
       "funding": "",
       "image": "",
       "tier": "related",
       "card": {
-        "one_liner": "No reviewed wearable haptic device has been validated for clinical equivalence or training effectiveness in medical or combat medic contexts.",
-        "key_idea": "Critical narrative review mapping tactile sensing and actuation technologies against requirements for palpation, pulse recognition, tissue discrimination, and simulated puncture tasks.",
-        "evaluation": "Narrative review with no systematic meta-analysis; authors explicitly state evidence is insufficient and no quantitative benchmarks or datasets are presented.",
-        "limitation": "Narrative scope with selective literature inclusion; no controlled trials, no retention or transfer data, and no single device is field-validated.",
+        "one_liner": "No reviewed wearable haptic device has been validated for clinical equivalence or training effectiveness in medical or combat medic applications.",
+        "key_idea": "Critical narrative review mapping tactile sensing, actuation, and VR training literature against requirements for palpation, pulse recognition, tissue discrimination, and simulated puncture tasks.",
+        "evaluation": "Narrative review only; no systematic meta-analysis, no quantitative benchmarks, no controlled user studies; conclusions are qualitative and scope-limited.",
+        "limitation": "Narrative review with selective literature sampling; no quantitative synthesis, no direct device comparisons, and no empirical validation of proposed framework.",
         "from_body": false
       },
       "authors": "Ramisa Anan et al.",
@@ -326,19 +326,7 @@
           "location": "Seoul, South Korea",
           "estimated": false,
           "url": "https://dl.acm.org/journal/imwut/how-to-submit"
-        }
-      ],
-      "page": 1,
-      "pages": 3,
-      "generated": "2026-12-18",
-      "url": ""
-    },
-    {
-      "kind": "deadlines",
-      "project": "GENERAL",
-      "title": "Upcoming Paper Deadlines",
-      "window_days": 180,
-      "rows": [
+        },
         {
           "short": "Interspeech 2027",
           "field": "Speech",
@@ -351,7 +339,19 @@
           "location": "São Paulo, Brazil",
           "estimated": false,
           "url": "https://interspeech2027.org/call-for-papers/"
-        },
+        }
+      ],
+      "page": 1,
+      "pages": 3,
+      "generated": "2026-12-21",
+      "url": ""
+    },
+    {
+      "kind": "deadlines",
+      "project": "GENERAL",
+      "title": "Upcoming Paper Deadlines",
+      "window_days": 180,
+      "rows": [
         {
           "short": "HFES ASPIRE 2027",
           "field": "HCI",
@@ -455,19 +455,7 @@
           "location": "Vienna, Austria",
           "estimated": false,
           "url": "https://uist.acm.org/"
-        }
-      ],
-      "page": 2,
-      "pages": 3,
-      "generated": "2026-12-18",
-      "url": ""
-    },
-    {
-      "kind": "deadlines",
-      "project": "GENERAL",
-      "title": "Upcoming Paper Deadlines",
-      "window_days": 180,
-      "rows": [
+        },
         {
           "short": "IVA 2027",
           "field": "Social AI",
@@ -493,7 +481,19 @@
           "location": "TBA",
           "estimated": true,
           "url": "https://www.sigdial.org/"
-        },
+        }
+      ],
+      "page": 2,
+      "pages": 3,
+      "generated": "2026-12-21",
+      "url": ""
+    },
+    {
+      "kind": "deadlines",
+      "project": "GENERAL",
+      "title": "Upcoming Paper Deadlines",
+      "window_days": 180,
+      "rows": [
         {
           "short": "ICMI 2027",
           "field": "Multimodal",
@@ -573,6 +573,19 @@
           "url": "https://hcomp.acm.org/2027/"
         },
         {
+          "short": "WACV 2028 (Round 1)",
+          "field": "Vision",
+          "note": "",
+          "deadline": "2027-06-26",
+          "abstract_deadline": "2027-06-19",
+          "next_due": "2027-06-19",
+          "tz": "AoE",
+          "conf_dates": "TBA",
+          "location": "TBA",
+          "estimated": true,
+          "url": "https://wacv.thecvf.com/"
+        },
+        {
           "short": "CSCW 2027",
           "field": "CSCW",
           "note": "rolling submission to PACM HCI; accepted before the program is set → present at CSCW 2027",
@@ -589,7 +602,7 @@
       ],
       "page": 3,
       "pages": 3,
-      "generated": "2026-12-18",
+      "generated": "2026-12-21",
       "url": ""
     }
   ]

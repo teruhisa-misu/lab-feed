@@ -2,7 +2,7 @@
   "meta": {
     "title": "This Week in Research",
     "subtitle": "CHARM · pHRI · TACTILE · EXPRESSIVE",
-    "generated": "2026-12-23"
+    "generated": "2026-12-24"
   },
   "slides": [
     {
@@ -23,42 +23,42 @@
     {
       "kind": "paper",
       "project": "CHARM",
-      "category": "cs.CV",
-      "relevance": 0.85,
-      "title": "Close Encounters: Decentralized Multi-Agent Policy Learning for Contact-Rich Embodied Interaction",
-      "tldr": "Multi-agent RL with shared latent action space enables contact-rich embodied coordination",
-      "highlight": "This work demonstrates decentralized multi-agent coordination through shared latent action spaces and online MARL, a technique relevant to MIMIC's goal of modeling cooperative multi-agent societies where human and AI agents must align intentions under partial observations.",
+      "category": "cs.RO",
+      "relevance": 0.75,
+      "title": "TacSpace: Kinematic Hand-Cloud Querying with Spatial Tactile-Geometric Fusion for Contact-Rich Dexterous Manipulation",
+      "tldr": "Language-conditioned 3D visual-tactile policy for dexterous manipulation via hand-anchored feature fusion",
+      "highlight": "TacSpace's architecture for fusing multi-modal signals (language, visual, tactile, proprioceptive) through spatially aligned 3D anchors and gated residual injection into action generation offers a concrete example of integrating heterogeneous information streams at fine-grained levels — a pattern relevant to MIMIC's challenge of coupling multi-scale agent states with environmental context in hybrid human-AI society simulations.",
       "funding": "",
-      "image": "https://arxiv.org/html/2612.37736v1/teaser.png",
+      "image": "https://arxiv.org/html/2612.39639v1/teaser.png",
       "tier": "match",
       "card": {
-        "one_liner": "Synthetic demonstrations from shared latent-space trajectory optimization plus online MARL enable decentralized contact-rich two-agent coordination.",
-        "key_idea": "A causal VAE latent action space learned from single-human motion enables centralized trajectory optimization to generate synthetic interaction demos, which bootstrap behavior cloning and PPO fine-tuning for a shared decentralized policy.",
-        "evaluation": "Nine kinematic simulation tasks (1–4 contact points), 500 episodes, 3 seeds; BC+PPO raises success from 40%→82% (2-contact) and 20%→69% (4-contact) over PPO alone; ablations on visibility, shape, and tolerance included.",
-        "limitation": "Kinematic simulation only—no contact forces, balance, or image-based perception; unimodal policy; relies on successful planner trajectories for demo generation.",
+        "one_liner": "TacSpace uses FK-anchored hand clouds to fuse 3D vision and tactile sensing for contact-rich dexterous manipulation, achieving 77.8% success.",
+        "key_idea": "Forward kinematics samples hand surface as shared 3D anchors; condition-guided cross-attention queries local visual-tactile features, injected via gated residual into flow-matching action generation.",
+        "evaluation": "Six real-world tasks, 30 trials each; outperforms DP3, 3D-ViTac, FP3 by 13.4 pp; ablations and OOD tests (zero/few-shot) support claims, though trial counts are modest.",
+        "limitation": "Requires calibrated FK hand model and three-axis fingertip tactile sensors; remaining failures from depth noise and unsensed palm contact.",
         "from_body": true
       },
-      "authors": "Robin Courant et al.",
-      "ref": "arXiv:2612.37736v1",
-      "date": "2026-12-22",
-      "url": "https://arxiv.org/abs/2612.37736v1"
+      "authors": "Xingting Li et al.",
+      "ref": "arXiv:2612.39639v1",
+      "date": "2026-12-23",
+      "url": "https://arxiv.org/abs/2612.39639v1"
     },
     {
       "kind": "paper",
       "project": "CHARM",
       "category": "cs.RO",
-      "relevance": 0.8,
+      "relevance": 0.7,
       "title": "TouchICL: Efficient and Evolving Tactile In-Context Learning for Contact-Rich Robot Manipulation",
-      "tldr": "Training-free tactile in-context learning framework for contact-rich robot manipulation with adaptive reasoning and self-evolving skills",
-      "highlight": "TouchICL's self-evolving tactile skill library and reactive self-correction mechanism—interrupting anomalies mid-execution and adapting action granularity on the fly—echoes the meta-cognitive self-monitoring and test-time adaptation that ADAM-CHAT pursues for AI teammates, though in a physical manipulation rather than human-AI teaming context.",
+      "tldr": "Training-free tactile in-context learning framework with contact-aware context construction, adaptive reasoning granularity, and self-evolving skill library for contact-rich robot manipulation.",
+      "highlight": "TouchICL's self-evolving tactile skill library and reactive self-correction mechanism—interrupting anomalies mid-execution and adapting action granularity on the fly—resonates with ADAM-CHAT's emphasis on test-time adaptation and meta-cognitive self-monitoring for AI teammates operating in dynamic, contact-rich environments.",
       "funding": "",
       "image": "https://arxiv.org/html/2612.37035v1/TouchICL-Teaser.png",
       "tier": "match",
       "card": {
-        "one_liner": "TouchICL improves contact-rich robot manipulation via tactile-aware context, adaptive granularity, and self-evolving skills.",
-        "key_idea": "Training-free framework: tactile-guided demo segmentation (CCC), coarse-to-fine action chunking (ARG), and high-frequency tactile interruption with evolving skill library.",
-        "evaluation": "49 simulation tasks (UniVTAC, OpenViTac, TacMind) and 4 real-world tasks; outperforms TacTalent (85.92% vs 78.59%); ablations confirm each component; results appear solid.",
-        "limitation": "Relies on GPT-6 Astra API calls; real-world evaluation limited to 4 tasks with 5 trials each; skill library evolution requires offline reflection rounds.",
+        "one_liner": "TouchICL improves contact-rich robot manipulation success and efficiency via tactile-aware context, adaptive granularity, and reactive skill evolution.",
+        "key_idea": "Training-free framework: tactile-guided demonstration segmentation (CCC), coarse-to-fine action chunking (ARG), and high-frequency tactile interruption with a self-evolving skill library.",
+        "evaluation": "49 simulation tasks (UniVTAC, OpenViTac, TacMind) and 4 real-world tasks; outperforms TacTalent (85.92% vs 78.59% mean success) with 57% less episode time; ablations included.",
+        "limitation": "Depends on GPT-6 Astra and specific tactile sensors; real-world evaluation limited to 4 tasks with 5 trials each; skill evolution requires offline reflection rounds.",
         "from_body": true
       },
       "authors": "Jiawen Wen et al.",
@@ -70,30 +70,53 @@
       "kind": "paper",
       "project": "CHARM",
       "category": "cs.RO",
-      "relevance": 0.7,
-      "title": "ForceSteer: Force-Guided Noise and Compliance Steering for Real-World VLA Reinforcement Learning",
-      "tldr": "FORCE-AWARE RL FRAMEWORK STEERING VLA MODELS FOR CONTACT-RICH MANIPULATION",
-      "highlight": "ForceSteer integrates high-frequency force/torque feedback into reinforcement learning for contact-rich manipulation, a capability directly relevant to MOSAIC's physics/force-based skill estimation and adaptive coaching in assembly tasks such as wire-harness work.",
+      "relevance": 0.65,
+      "title": "PrintTac: Reproducible Tactile Fingertips for Scalable Robot Learning",
+      "tldr": "Low-cost, reproducible tactile fingertips enabling scalable multimodal robot learning with cross-sensor transferability.",
+      "highlight": "PrintTac's approach to low-cost, reproducible multimodal sensing—coupling tactile, visual, and pose streams without per-device calibration—offers a hardware design philosophy relevant to HyECHO's goal of scalable, non-data-hungry multimodal perception of hybrid human-AI team states.",
       "funding": "",
-      "image": "https://arxiv.org/html/2612.37085v1/Overview.png",
+      "image": "https://arxiv.org/html/2612.39576v1/figures/exp_figures/teaser.jpg",
       "tier": "match",
       "card": {
-        "one_liner": "ForceSteer steers frozen VLA action noise and compliance control using force/torque feedback, boosting contact-rich manipulation success from 47% to 81%.",
-        "key_idea": "Force-conditioned autoregressive block-wise latent noise steering plus RL-tuned admittance damping, trained with SAC and force-aware reward penalties on a frozen flow-matching VLA.",
-        "evaluation": "Five real-robot contact-rich tasks (30 trials each); outperforms DSRL, RLT, HIL-SERL, and base VLAs; ablations confirm each component contributes.",
-        "limitation": "Requires wrist force/torque sensors and human-in-the-loop safety interventions; validated only on one bimanual platform with limited task diversity.",
+        "one_liner": "PrintTac is a <$35 3D-printed magnetic tactile fingertip enabling reproducible, calibration-free tactile robot learning across sensor instances.",
+        "key_idea": "A monolithic 3D-printed PETG compliant flexure with permanent magnets tracked by a five-magnetometer array encodes 6-DoF contact forces; the contact tip is modular and swappable without recalibration.",
+        "evaluation": "Force-estimation MAE tested on two independently printed sensors; manipulation policies evaluated on plug insertion, chip picking, and wiping (10 trials each) against vision-only baselines.",
+        "limitation": "Long-term durability, drift under sustained loading, and magnetic interference remain uncharacterized; evaluation uses only 10 trials per task.",
         "from_body": true
       },
-      "authors": "Yuxuan Xiao et al.",
-      "ref": "arXiv:2612.37085v1",
+      "authors": "Haoran Qin et al.",
+      "ref": "arXiv:2612.39576v1",
+      "date": "2026-12-23",
+      "url": "https://arxiv.org/abs/2612.39576v1"
+    },
+    {
+      "kind": "paper",
+      "project": "CHARM",
+      "category": "cs.CV",
+      "relevance": 0.65,
+      "title": "Close Encounters: Decentralized Multi-Agent Policy Learning for Contact-Rich Embodied Interaction",
+      "tldr": "Decentralized MARL for contact-rich embodied coordination via shared latent action space",
+      "highlight": "This work demonstrates decentralized multi-agent coordination under partial observations using a shared latent action space learned from single-agent data, a technique relevant to MIMIC's goal of modeling cooperative multi-agent dynamics in hybrid human-AI societies.",
+      "funding": "",
+      "image": "https://arxiv.org/html/2612.37736v1/teaser.png",
+      "tier": "match",
+      "card": {
+        "one_liner": "Synthetic trajectory-optimization demos plus online MARL let two virtual agents achieve contact-rich embodied interaction without paired interaction data.",
+        "key_idea": "Shared causal-VAE latent action space enables centralized trajectory optimization for synthetic demos and decentralized PPO execution from partial egocentric marker observations.",
+        "evaluation": "Nine kinematic SMPL tasks (1–4 contacts), 500 episodes, 3 seeds; BC+PPO raises success from 40%→82% (2-contact) and 20%→69% (4-contact) over PPO.",
+        "limitation": "Kinematic simulation only—no contact forces, balance, or visual perception; unimodal policy; demo generation requires rejecting failed planner trajectories.",
+        "from_body": true
+      },
+      "authors": "Robin Courant et al.",
+      "ref": "arXiv:2612.37736v1",
       "date": "2026-12-22",
-      "url": "https://arxiv.org/abs/2612.37085v1"
+      "url": "https://arxiv.org/abs/2612.37736v1"
     },
     {
       "kind": "paper",
       "project": "CHARM",
       "category": "cs.RO",
-      "relevance": 0.7,
+      "relevance": 0.65,
       "title": "4DTac: Imagining Touch from Visual Geometry for Contact-Rich Manipulation",
       "tldr": "Sensor-free tactile perception for robot manipulation via 3D geometry",
       "highlight": "4DTac enables robot policies to perceive and predict contact forces without physical tactile sensors by synthesizing pseudo-tactile signals from camera-derived geometry and robot kinematics, achieving strong results on touch-centric benchmarks and real-world zero-shot transfer.",
@@ -101,10 +124,10 @@
       "image": "https://arxiv.org/html/2612.36281v1/teaser.png",
       "tier": "match",
       "card": {
-        "one_liner": "4DTac synthesizes pseudo-tactile signals from 3D geometry, boosting manipulation policies without any tactile sensor.",
-        "key_idea": "Compute GelSight-format pseudo-tactile canvases from object meshes and poses, train a lightweight renderer to infer them from camera geometry and kinematics, and integrate them into a world action model via a dedicated tactile expert.",
-        "evaluation": "Evaluated on UniVTAC, LIBERO, LIBERO-Plus, and a real UR5 arm; flex-π+4DTac raises UniVTAC from 78.8% to 82.8% (p=0.0004) and real-robot success from 63.3% to 73.3% (not significant at 20 trials/task).",
-        "limitation": "Requires simulated meshes and poses for training; canvas omits friction and slip; real-robot gain is not statistically significant; expert capacity and initialization are not fully disentangled from the touch signal.",
+        "one_liner": "4DTac synthesizes pseudo-tactile signals from 3D geometry, improving manipulation policies without any tactile sensor.",
+        "key_idea": "Compute GelSight-format contact canvases from object meshes and poses, train a 1.9M-parameter renderer to infer them from camera-derived geometry, and integrate as a 4D tactile stream in a world action model.",
+        "evaluation": "Evaluated on UniVTAC, LIBERO, LIBERO-Plus, and a real UR5; flex-π improves from 78.8% to 82.8% on UniVTAC (p=0.0004) and 63.3% to 73.3% on real robot; ablations included.",
+        "limitation": "Requires simulated meshes and poses for training; canvas omits friction and slip; real-robot gain (20 trials/task) is not statistically significant alone.",
         "from_body": true
       },
       "authors": "Haoming Li et al.",
@@ -116,93 +139,70 @@
       "kind": "paper",
       "project": "CHARM",
       "category": "cs.RO",
+      "relevance": 0.6,
+      "title": "ForceSteer: Force-Guided Noise and Compliance Steering for Real-World VLA Reinforcement Learning",
+      "tldr": "FORCE-AWARE RL FRAMEWORK STEERS PRETRAINED VLA MODELS FOR CONTACT-RICH MANIPULATION",
+      "highlight": "ForceSteer integrates force/torque feedback into reinforcement learning for contact-rich manipulation, addressing challenges of fine-grained contact dynamics and adaptive compliance—concerns directly relevant to MOSAIC's physics/force-based skill estimation and force-aware coaching in assembly tasks.",
+      "funding": "",
+      "image": "https://arxiv.org/html/2612.37085v1/Overview.png",
+      "tier": "match",
+      "card": {
+        "one_liner": "ForceSteer steers frozen VLA action noise and compliance control using force/torque feedback, boosting contact-rich manipulation success rates.",
+        "key_idea": "Force-conditioned autoregressive block-wise latent noise steering plus RL-learned admittance damping control, with force-aware reward regularization, keeping the base VLA frozen.",
+        "evaluation": "Five real-robot contact-rich tasks; 30 trials each; compared against π₀, π₀.5, ForceVLA, TA-VLA, DSRL, RLT, HIL-SERL; ablations confirm each component's contribution.",
+        "limitation": "Requires wrist force/torque sensors and human-in-the-loop safety interventions; validated on only one bimanual platform with five tasks.",
+        "from_body": true
+      },
+      "authors": "Yuxuan Xiao et al.",
+      "ref": "arXiv:2612.37085v1",
+      "date": "2026-12-22",
+      "url": "https://arxiv.org/abs/2612.37085v1"
+    },
+    {
+      "kind": "paper",
+      "project": "CHARM",
+      "category": "cs.RO",
       "relevance": 0.55,
-      "title": "FoCo-WAM: Force-Enhanced Counterfactual World Action Models for LLM-Based Robot Agents",
-      "tldr": "Force-enhanced counterfactual world model gives LLM robot agents physical foresight before acting",
-      "highlight": "This work demonstrates how LLM-based agents can be augmented with predictive physical reasoning—evaluating counterfactual outcomes of proposed actions before execution—offering a relevant architectural pattern for MIMIC's LLM-based agent models that must anticipate consequences within simulated societal interactions.",
+      "title": "Biomimetic Dual-modality Tactile Simulation Bridging Cross-Sensor Tactile Perception",
+      "tldr": "Cross-sensor bimodal tactile simulation framework enabling force-vision fusion and super-resolution from sparse inputs",
+      "highlight": "While focused on tactile sensing rather than social perception, this work's cross-modal fusion strategy—combining heterogeneous sensor streams into unified representations—offers a methodological parallel to HyECHO's challenge of integrating diverse multimodal signals (audio, visual, linguistic) into coherent hybrid human-AI team state understanding.",
       "funding": "",
-      "image": "https://arxiv.org/html/2612.34891v1/teaser.png",
+      "image": "",
       "tier": "related",
       "card": {
-        "one_liner": "FoCo-WAM gives LLM robot agents counterfactual force foresight, more than doubling contact-rich bimanual task progress.",
-        "key_idea": "Pre-trains visuo-tactile priors on 1,000h human demos; predicts hold-referenced force shifts for candidate motions via potential-outcome training, integrated as an LLM tool with uncertainty gating.",
-        "evaluation": "Five RoboDojo bimanual tasks (20 layouts each) plus one physical task (10 trials); stage progress 42.2 vs 20.8 (vision-only); real-world SR 70% vs 30%; Wilcoxon tests confirm significance.",
-        "limitation": "Hurts collision-free tasks (−33.5 progress); physical validation limited to one task with only 10 trials; relies on sEMG-estimated forces rather than direct measurement.",
-        "from_body": true
+        "one_liner": "TacDuo simulates synchronized force and vision tactile signals across sensors, scaling to 16,000 parallel environments on one GPU.",
+        "key_idea": "Cross-sensor bimodal framework mimicking fast/slow-adapting mechanoreceptors; TacSR generative model achieves 320x super-resolution from sparse force inputs.",
+        "evaluation": "Six-task benchmark comparing force, vision, and multimodal signals; 4–35x throughput improvement over prior simulators; details on datasets and baselines limited.",
+        "limitation": "Abstract lacks detailed evaluation methodology, specific datasets, and quantitative fidelity metrics for the simulation itself.",
+        "from_body": false
       },
-      "authors": "Jiachen Zhang et al.",
-      "ref": "arXiv:2612.34891v1",
-      "date": "2026-12-21",
-      "url": "https://arxiv.org/abs/2612.34891v1"
+      "authors": "Zhengxue Cheng et al.",
+      "ref": "arXiv:2612.38778v1",
+      "date": "2026-12-23",
+      "url": "https://arxiv.org/abs/2612.38778v1"
     },
     {
       "kind": "paper",
       "project": "CHARM",
       "category": "cs.RO",
-      "relevance": 0.5,
-      "title": "DexDual: Coordination-Aware and Contact-Guided Action Generation for High-DoF Bimanual Dexterous Manipulation",
-      "tldr": "Bimanual dexterous manipulation framework with explicit inter-hand coordination modeling and contact-guided action generation",
-      "highlight": "DexDual's approach to modeling dynamic coordination between agents (hands) and adapting action generation based on predicted interaction states parallels the challenge of coordinating AI teammates in ad-hoc human-AI teams, where partners must infer each other's roles and adjust behavior in response to evolving task demands.",
+      "relevance": 0.55,
+      "title": "DexGauge: Benchmarking Dexterous Manipulation Beyond Task Success",
+      "tldr": "SIMULATION BENCHMARK REVEALING MANIPULATION STRATEGIES BEYOND BINARY TASK SUCCESS VIA TACTILE-FORCE EVALUATION",
+      "highlight": "DexGauge's core insight—that binary success metrics fail to distinguish qualitatively different strategies and that richer evaluative signals (contact forces, constraint violations, paired ablation trials) are needed to assess agent competence—resonates with ADAM-CHAT's emphasis on evaluating AI teammates along dimensions beyond task completion, such as alignment with evolving team goals and adaptive self-correction.",
       "funding": "",
-      "image": "https://arxiv.org/html/2612.36161v1/figures/linkerbot.png",
+      "image": "",
       "tier": "related",
       "card": {
-        "one_liner": "DexDual improves high-DoF bimanual dexterous manipulation via coordination-pattern embeddings and contact-guided asynchronous Flow Matching.",
-        "key_idea": "Injects bimanual collaboration-pattern embeddings into action tokens and uses predicted per-finger contact probabilities to adapt Flow Matching loss weights and asynchronous denoising schedules per joint.",
-        "evaluation": "Evaluated on DexJoCo (5 tasks), DexJoCo-X, Bench2Dex, and 2 real-robot tasks; outperforms π0.5 by ~24 pp on DexJoCo; ablations confirm each module's contribution; results appear consistent across settings.",
-        "limitation": "Relies on fixed contact thresholds (0.5) and predefined two-group denoising schedules; coordination labels require manual verification; real-robot validation limited to two tasks.",
-        "from_body": true
+        "one_liner": "DexGauge benchmarks dexterous manipulation beyond task success, revealing strategy differences via contact forces, tactile ablation, and progress tracking.",
+        "key_idea": "Simulation benchmark with seven tasks, 700 demos, two hand designs; independent evaluator tracks progress, constraint violations, and tactile ablation trials.",
+        "evaluation": "Evaluated 11 controllers on O6; paired tactile-ablation trials show clear strategy differences. Results appear trustworthy but limited to simulation.",
+        "limitation": "Simulation-only; limited to two hand designs and seven tasks; generalization to real-world dexterous manipulation not demonstrated.",
+        "from_body": false
       },
-      "authors": "Di Wu et al.",
-      "ref": "arXiv:2612.36161v1",
-      "date": "2026-12-22",
-      "url": "https://arxiv.org/abs/2612.36161v1"
-    },
-    {
-      "kind": "paper",
-      "project": "CHARM",
-      "category": "cs.RO",
-      "relevance": 0.4,
-      "title": "Ordered Action Transport for Generative Robot Policies",
-      "tldr": "ACTION-AWARE POSITIONAL ENCODING FOR GENERATIVE ROBOT POLICIES",
-      "highlight": "Action-Transport RoPE (AT-RoPE) replaces fixed positional encodings in generative robot policies with action-dependent rotations composed in execution order, yielding consistent improvements across four VLA and WAM backbones on LIBERO, RoboTwin 2.0, and zero-shot robustness benchmarks.",
-      "funding": "",
-      "image": "https://arxiv.org/html/2612.37738v1/chapters/figures/Teaser-5.png",
-      "tier": "related",
-      "card": {
-        "one_liner": "AT-RoPE composes action-conditioned orthogonal operators in execution order, improving generative robot policy success across four backbones.",
-        "key_idea": "Replace fixed RoPE rotations with ordered products of action-parameterized matrix-exponential operators, so token representations encode preceding actions and their execution order.",
-        "evaluation": "Evaluated on LIBERO, RoboTwin 2.0, LIBERO-Pro across four VLA/WAM backbones with ablations and real-world trials; consistent gains, some robustness regressions.",
-        "limitation": "Gains vary by backbone and perturbation type; object-robustness regressed for π0.5; randomized-scene success remains very low for some backbones.",
-        "from_body": true
-      },
-      "authors": "Guanting Ye et al.",
-      "ref": "arXiv:2612.37738v1",
-      "date": "2026-12-22",
-      "url": "https://arxiv.org/abs/2612.37738v1"
-    },
-    {
-      "kind": "paper",
-      "project": "CHARM",
-      "category": "cs.RO",
-      "relevance": 0.4,
-      "title": "Speak, Plan, Switch: A Benchmark and Interactive Agent Harness for Acting on Evolving User Intent",
-      "tldr": "BENCHMARK AND AGENT HARNESS FOR SPOKEN TASK-SWITCHING IN ROBOTICS",
-      "highlight": "This work addresses adaptive human-robot collaboration under evolving user intent, directly relevant to MOSAIC's goal of closed coadaptive loops where AI must track and respond to shifting human goals. The proposed SHINE harness with shared scene memory and the Talk2Switch benchmark for non-reset task switching offer a framework for aligning AI planning with dynamic human instructions.",
-      "funding": "",
-      "image": "https://arxiv.org/html/2612.37610v1/fig1.png",
-      "tier": "related",
-      "card": {
-        "one_liner": "Talk2Switch benchmark and SHINE agent harness enable robots to handle spoken task revisions without resetting the environment.",
-        "key_idea": "SHINE uses role-specific agents (wording, planning, verification, recovery) with time-indexed scene memory to guide a fine-tuned VLA executor for non-reset task switching.",
-        "evaluation": "Evaluated on LIBERO-Goal-Switch (1,540 episodes) and Audio-Switch (370 cases) plus real-world Franka trials; SHINE improves Instr. SR by 63.83% over baseline π0.5.",
-        "limitation": "Ordered composition remains hardest (33% Instr. SR); richer constraint types like deadlines and finer intermediate-state conditions are untested.",
-        "from_body": true
-      },
-      "authors": "Geyi Fan et al.",
-      "ref": "arXiv:2612.37610v1",
-      "date": "2026-12-22",
-      "url": "https://arxiv.org/abs/2612.37610v1"
+      "authors": "Langyong Shi et al.",
+      "ref": "arXiv:2612.38303v1",
+      "date": "2026-12-23",
+      "url": "https://arxiv.org/abs/2612.38303v1"
     },
     {
       "kind": "deadlines",
@@ -210,19 +210,6 @@
       "title": "Upcoming Paper Deadlines",
       "window_days": 180,
       "rows": [
-        {
-          "short": "ARR Oct '26 → NAACL/COLING",
-          "field": "NLP",
-          "note": "commitment deadline",
-          "deadline": "2026-12-23",
-          "abstract_deadline": "",
-          "next_due": "2026-12-23",
-          "tz": "AoE",
-          "conf_dates": "NAACL Jun 1–5 / COLING May 9–14, 2027",
-          "location": "San Francisco / Macau",
-          "estimated": false,
-          "url": "https://aclrollingreview.org/dates"
-        },
         {
           "short": "ARR Jan '27 → ACL 2027",
           "field": "NLP",
@@ -343,7 +330,7 @@
       ],
       "page": 1,
       "pages": 3,
-      "generated": "2026-12-23",
+      "generated": "2026-12-24",
       "url": ""
     },
     {
@@ -468,7 +455,19 @@
           "location": "Reykjavík, Iceland",
           "estimated": true,
           "url": "https://iva.acm.org/2027/"
-        },
+        }
+      ],
+      "page": 2,
+      "pages": 3,
+      "generated": "2026-12-24",
+      "url": ""
+    },
+    {
+      "kind": "deadlines",
+      "project": "GENERAL",
+      "title": "Upcoming Paper Deadlines",
+      "window_days": 180,
+      "rows": [
         {
           "short": "SIGDIAL 2027",
           "field": "Dialogue",
@@ -481,19 +480,7 @@
           "location": "TBA",
           "estimated": true,
           "url": "https://www.sigdial.org/"
-        }
-      ],
-      "page": 2,
-      "pages": 3,
-      "generated": "2026-12-23",
-      "url": ""
-    },
-    {
-      "kind": "deadlines",
-      "project": "GENERAL",
-      "title": "Upcoming Paper Deadlines",
-      "window_days": 180,
-      "rows": [
+        },
         {
           "short": "ICMI 2027",
           "field": "Multimodal",
@@ -602,7 +589,7 @@
       ],
       "page": 3,
       "pages": 3,
-      "generated": "2026-12-23",
+      "generated": "2026-12-24",
       "url": ""
     }
   ]
